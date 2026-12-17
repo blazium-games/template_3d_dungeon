@@ -1,6 +1,12 @@
 # Dungeon 3D
 
-The same sixteen seeded carvers, drawn as boxes. Primary cycles the carver. Leap changes the seed. A step into a wall is rejected. The exit opens the next scene only when the path joins.
+![Dungeon 3D](https://raw.githubusercontent.com/blazium-games/template_3d_dungeon/master/docs/media/header.png)
+
+![Dungeon 3D screenshot](https://raw.githubusercontent.com/blazium-games/template_3d_dungeon/master/docs/media/screenshot.png)
+
+[Watch the preview (MP4)](https://github.com/blazium-games/template_3d_dungeon/blob/master/docs/media/preview.mp4)
+
+The same sixteen seeded carvers, built from KayKit dungeon tiles and walked by a KayKit knight. Primary cycles the carver. Leap changes the seed. A step into a wall is rejected. The exit opens the next scene only when the path joins.
 
 Follow-on scene: `scenes/deeper.tscn`.
 
@@ -14,9 +20,39 @@ blazium-cli install latest-release
 
 Open this folder and press Play. The main scene is `scenes/opener.tscn`.
 
+## What you get
+
+- Sixteen seeded dungeon carvers (rooms, caves, noise, walks, and ten maze algorithms) built into one grid. Floors and walls are KayKit Dungeon tiles drawn with one MultiMesh per piece, so every carver stays cheap. Torches hang on the south wall faces. The start cell has a green ring and a floating key, the exit is a glowing grate, and you are an animated KayKit knight.
+- Feedback for every rule: a notice line, a sound, and a small motion (the knight leans into a blocked wall, the screen shakes, the key sparks, the exit grate opens and glows once you hold the key).
+- A HUD in the Hub colours with the m5x7 font, a pause veil, a quiet music loop, and a fade on the way down.
+- A small loop with two rejections: you cannot step into a wall, and the exit only opens once you hold the start token and the path from start to exit joins.
+- A follow-on floor, `scenes/deeper.tscn`, that the exit loads.
+- Autowork tests for every carver and every rule.
+
+## How to play
+
+1. Press F on the start cell (the green ring with the key). That picks up the key (the start token) and cycles to the next carver. Keep pressing F to look through the carvers, or Space to reroll the seed.
+2. Walk to the exit grate with WASD (or the d-pad). It opens and glows once you hold the key.
+3. Press F on the exit. With the token, you go down to `scenes/deeper.tscn`. Without it, F only cycles the carver.
+
+Escape pauses.
+
+## Where to start editing
+
+- `scripts/rules.gd`: the rules. Carve, wall check, path check, token, and the exit gate.
+- `scripts/carvers.gd`: the sixteen generators.
+- `scripts/presenter.gd`: input, feedback (notices, sounds, shake), and the camera.
+- `scripts/dungeon_art.gd`: the KayKit tiles, torches, key, and exit grate. Swap pieces here.
+- `scripts/hero.gd`: the knight and its Rig_Medium animation clips.
+- `scripts/hud.gd`: the panel, the notice line, the pause veil, and the fade.
+- `assets/`: the CC0 art, sounds, music, and font. See [assets/CREDITS.md](assets/CREDITS.md).
+- `scenes/opener.tscn` and `scenes/deeper.tscn`: which carver, seed, and size each floor starts with.
+- `tests/gdscript/test_loop.gd`: the rule tests. Add one for every new reject.
+- `tools/capture/capture.tscn`: the scripted demo used to record the preview. Run it with `blazium --path . res://tools/capture/capture.tscn`. It prints `DEMO ok` or `DEMO FAIL` for each rule it checks. Set `DEMO_NO_CAPTIONS=1` to hide its captions, or `DEMO_NO_HUD=1` to hide the HUD too.
+
 ## Controls
 
-WASD or the left stick steps onto a floor cell. Space or the south gamepad button carves the same carver with the next seed. Escape or Start pauses. F, left click, or the west gamepad button cycles the carver, and opens the next scene when you are standing on the exit.
+WASD or the gamepad d-pad steps onto a floor cell. Space or the south gamepad button carves the same carver with the next seed. Escape or Start pauses. F, left click, or the west gamepad button cycles the carver, and opens the next scene when you are standing on the exit.
 
 Carvers, in cycle order: `rooms`, `span`, `split`, `cave`, `noise`, `walk`, `maze`, `prims`, `kruskal`, `aldous`, `wilson`, `hunt`, `eller`, `binary`, `sidewinder`, `growing`.
 
@@ -36,6 +72,10 @@ Game MCP tools: `read_dungeon3d, reset_dungeon3d, set_halt, exercise_dungeon3d`.
 ## Blazium Engine
 
 [Blazium Engine](https://blazium.app) is the free MIT game engine. The editor belongs to it. `blazium-cli` installs editors, manages projects, remote-controls a running editor, and deploys to Steam and itch.io. Two lines ship: `blazium-dev` is the Godot 4.3+ line, and `blazium_4.8` is the Godot 4.8+ line. Hub, the crash reporter, skills, and subagents track `blazium_4.8`.
+
+## Publish on Blazium Games
+
+Games made from this starter can be published on [Blazium Games](https://blazium.games). Docs are at [docs.blazium.games](https://docs.blazium.games). Upload builds with `chauffeur`, from the `@blazium-games/cli` package. The Blazium engine and the Blazium Games store are independent: a game on the store does not have to use the engine, and the engine does not require the store.
 
 ## Blazium Games
 
@@ -68,6 +108,10 @@ Run one starter at a time. Every starter uses ports 6506 and 6507.
 - Store, account, or payment issues: [blazium-games/support](https://github.com/blazium-games/support/issues) or [blazium.games/support](https://blazium.games/support). Email [support@blazium.games](mailto:support@blazium.games) for account and payment problems. Do not post passwords, login codes, API keys, or payment details.
 - Security reports: use the private advisory on [blazium-games/support](https://github.com/blazium-games/support/security/advisories/new). Do not open a public issue.
 - Status: [status.blazium.games](https://status.blazium.games).
+
+## Credits
+
+Art, sounds, music, and the font are CC0 packs by Kay Lousberg (KayKit), pixel-boy, obsydianx, and Daniel Linssen. The full list is in [assets/CREDITS.md](assets/CREDITS.md).
 
 ## License
 
